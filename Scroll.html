@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Scroll Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .post {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post:last-child {
+            border-bottom: none;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .post-info h3 {
+            margin-bottom: 5px;
+            color: #444;
+        }
+        
+        .post-info .date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .post-content {
+            margin-bottom: 15px;
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            display: none;
+        }
+        
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .end-message {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Infinite Scroll Demo</h1>
+            <p class="subtitle">Scroll down to see more content load automatically</p>
+        </header>
+        
+        <div class="content-container" id="contentContainer">
+            <!-- Initial content will be loaded here by JavaScript -->
+        </div>
+        
+        <div class="loading" id="loadingIndicator">
+            <div class="loading-spinner"></div>
+            <p>Loading more content...</p>
+        </div>
+        
+        <div class="end-message" id="endMessage">
+            <p>You've reached the end of the content!</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Infinite Scroll Demo &copy; 2023</p>
+    </footer>
+
+    <script>
+        // Sample data for our posts
+        const samplePosts = [
+            {
+                id: 1,
+                author: "Alex Johnson",
+                date: "March 15, 2023",
+                content: "This is the first post in our infinite scroll demonstration. As you scroll down, new content will automatically load when you reach the bottom of the page.",
+                color1: "#667eea",
+                color2: "#764ba2"
+            },
+            {
+                id: 2,
+                author: "Maria Garcia",
+                date: "March 14, 2023",
+                content: "Here's another interesting post. The infinite scroll feature creates a seamless browsing experience without requiring users to click a 'load more' button.",
+                color1: "#f093fb",
+                color2: "#f5576c"
+            },
+            {
+                id: 3,
+                author: "David Smith",
+                date: "March 13, 2023",
+                content: "This implementation uses JavaScript to detect when the user has scrolled to the bottom of the page, then loads new content with a smooth animation.",
+                color1: "#4facfe",
+                color2: "#00f2fe"
+            },
+            {
+                id: 4,
+                author: "Sarah Williams",
+                date: "March 12, 2023",
+                content: "Infinite scrolling is commonly used by social media platforms, news sites, and e-commerce websites to keep users engaged with content.",
+                color1: "#43e97b",
+                color2: "#38f9d7"
+            },
+            {
+                id: 5,
+                author: "James Brown",
+                date: "March 11, 2023",
+                content: "The loading indicator appears when new content is being fetched, providing visual feedback to the user that more content is on the way.",
+                color1: "#fa709a",
+                color2: "#fee140"
+            }
+        ];
+        
+        // DOM elements
+        const contentContainer = document.getElementById('contentContainer');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const endMessage = document.getElementById('endMessage');
+        
+        // State variables
+        let currentPage = 1;
+        const postsPerPage = 3;
+        let isLoading = false;
+        let hasMoreContent = true;
+        
+        // Initialize the page with initial content
+        function initializePage() {
+            loadMorePosts();
+        }
+        
+        // Create a post element
+        function createPostElement(post) {
+            const postElement = document.createElement('div');
+            postElement.className = 'post';
+            postElement.innerHTML = `
+                <div class="post-header">
+                    <div class="avatar">${post.author.charAt(0)}</div>
+                    <div class="post-info">
+                        <h3>${post.author}</h3>
+                        <div class="date">${post.date}</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>${post.content}</p>
+                </div>
+                <div class="post-image" style="background: linear-gradient(45deg, ${post.color1}, ${post.color2})">
+                    Post Image ${post.id}
+                </div>
+            `;
+            return postElement;
+        }
+        
+        // Load more posts
+        function loadMorePosts() {
+            if (isLoading || !hasMoreContent) return;
+            
+            isLoading = true;
+            loadingIndicator.style.display = 'block';
+            
+            // Simulate API call with setTimeout
+            setTimeout(() => {
+                // Calculate which posts to show
+                const startIndex = (currentPage - 1) * postsPerPage;
+                const endIndex = startIndex + postsPerPage;
+                
+                // Check if we have more posts to show
+                if (startIndex >= samplePosts.length) {
+                    hasMoreContent = false;
+                    endMessage.style.display = 'block';
+                    loadingIndicator.style.display = 'none';
+                    isLoading = false;
+                    return;
+                }
+                
+                // Get posts for current page
+                const postsToShow = samplePosts.slice(startIndex, endIndex);
+                
+                // Add posts to container
+                postsToShow.forEach(post => {
+                    const postElement = createPostElement(post);
+                    contentContainer.appendChild(postElement);
+                });
+                
+                // Update page counter
+                currentPage++;
+                
+                // Hide loading indicator
+                loadingIndicator.style.display = 'none';
+                isLoading = false;
+                
+                // If we've shown all posts, show end message
+                if (endIndex >= samplePosts.length) {
+                    hasMoreContent = false;
+                    endMessage.style.display = 'block';
+                }
+            }, 1000); // Simulate network delay
+        }
+        
+        // Check if user has scrolled to the bottom
+        function checkScroll() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            
+            // If we're near the bottom of the page
+            if (scrollTop + windowHeight >= documentHeight - 100) {
+                loadMorePosts();
+            }
+        }
+        
+        // Add scroll event listener
+        window.addEventListener('scroll', checkScroll);
+        
+        // Initialize the page
+        window.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

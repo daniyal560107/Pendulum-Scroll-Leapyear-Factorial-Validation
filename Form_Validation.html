@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        #form {
+            border: 1px solid black;
+            text-align: center;
+            background-color: #6a11cb;
+            border-radius: 15px;
+            color: white;
+        }
+        #form-body {
+            padding: 20px;   
+            margin: 50px;
+            font-weight: 500;
+            font-size: larger;
+        }
+        input {
+            border-radius: 50px;
+            height: 50px;
+            padding: 0 20px;
+            width: 80%;
+            border: none;
+        }
+        button {
+            border-radius: 20px;
+            height: 50px;
+            width: 100px;
+            background-color: blanchedalmond;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        #para {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <div id="form">
+        <div id="form-body">
+            <label for="a">Enter Name</label>
+            <br><br>
+            <input type="text" id="a">
+            <br><br>
+            <label for="b">Enter Password</label>
+            <br><br>
+            <input type="password" id="b">
+            <br><br>
+            <button type="button" onclick="Validation()">Check</button>
+            <div id="para"></div>
+        </div>
+    </div>
+
+    <script>
+        function Validation(){
+            let n1 = document.getElementById("a").value.trim();
+            let p1 = document.getElementById("b").value.trim();
+            let msg = "";
+
+            // Name validation
+            if (n1 === "") {
+                msg = "❌ Please enter a valid Name";
+            } else if (n1.length !== 6) {
+                msg = "❌ Name must be exactly 6 characters long";
+            } else {
+                msg = "✅ Valid Name";
+            }
+
+            // Password validation
+            if (p1 === "") {
+                msg += "<br>❌ Please enter a valid Password";
+            } else if (p1.length !== 6) {
+                msg += "<br>❌ Password must be exactly 6 characters long";
+            } else {
+                msg += "<br>✅ Valid Password";
+            }
+
+            document.getElementById("para").innerHTML = msg;
+        }
+    </script>
+</body>
+</html>

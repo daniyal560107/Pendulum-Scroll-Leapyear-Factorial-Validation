@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Pendulum</title>
+    <style>
+        .pendulum-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        
+        .pendulum {
+            position: relative;
+            width: 2px;
+            height: 200px;
+            background: #333;
+            transform-origin: top center;
+            animation: swing 2s ease-in-out infinite alternate;
+        }
+        
+        .bob {
+            position: absolute;
+            bottom: -20px;
+            left: -18px;
+            width: 40px;
+            height: 40px;
+            background: #e74c3c;
+            border-radius: 50%;
+            border: 2px solid #c0392b;
+        }
+        
+        @keyframes swing {
+            0% { transform: rotate(30deg); }
+            100% { transform: rotate(-30deg); }
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="pendulum-container">
+        <div class="pendulum">
+            <div class="bob"></div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button onclick="speedUp()">Speed Up</button>
+        <button onclick="slowDown()">Slow Down</button>
+        <button onclick="stopPendulum()">Stop</button>
+        <button onclick="startPendulum()">Start</button>
+    </div>
+
+    <script>
+        const pendulum = document.querySelector('.pendulum');
+        let speed = 2;
+        
+        function speedUp() {
+            speed = Math.max(0.5, speed - 0.5);
+            pendulum.style.animationDuration = speed + 's';
+        }
+        
+        function slowDown() {
+            speed += 0.5;
+            pendulum.style.animationDuration = speed + 's';
+        }
+        
+        function stopPendulum() {
+            pendulum.style.animationPlayState = 'paused';
+        }
+        
+        function startPendulum() {
+            pendulum.style.animationPlayState = 'running';
+        }
+    </script>
+</body>
+</html>

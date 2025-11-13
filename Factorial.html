@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(46, 48, 43);
+        }
+        #container{
+               border: 1px solid black;
+               background-color: rgb(228, 88, 88);
+               height: 400px;
+               width: 300px;
+               margin-left: 550px;
+               margin-top: 100px;
+               text-align: center;
+               border-radius: 70px;
+        }
+        #item{
+            margin-top: 50px;;
+        }
+        input{
+            border-radius: 100px;
+            height: 40px;
+            text-align: center;
+            
+        }
+        button{
+            border-radius: 25px;
+            height: 50px;
+            width: 100px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        button:hover{
+            background-color: antiquewhite;
+        }
+    </style>
+    
+</head>
+<body >
+        <div id="container" >
+        <div id="item">
+        <label for="a"><h3>Enter your factorial Number</h3></label>
+        <br>
+        <input type="text" id="a">
+        </br>
+        
+        <button type="submit" onclick="factorial()">Check</button>
+        <br>
+        <br>
+        <p id="para"></p>
+        </div>
+        
+        <script>
+          function factorial()
+          {
+            let result=1;
+            let input=parseInt(document.getElementById("a").value);
+            if(isNaN(input) || input<0){
+                document.getElementById("para").innerHTML="Enter positive number";
+                return;
+            }
+           if(input==0){
+                document.getElementById("para").innerHTML="Factorial 0: 1";
+                return;
+           }
+
+
+            for(let i=1; i<=input; i++){
+               result*=i;   
+            
+            }
+          
+         document.getElementById("para").innerHTML=result;
+          }
+        
+          
+   </script>
+
+</body>
+</html>
